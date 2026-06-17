@@ -46,6 +46,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Coding\CodingPracticeQuestions.cs" />
     <Compile Include="DataTransformationTechniques\Encoded.cs" />
     <Compile Include="Deadlock\Deadlock.cs" />
     <Compile Include="FactoryMethodDesignPattern\Abstract\NotificationCreator.cs" />

@@ -6,6 +6,7 @@ using MyFirstConsoleApplication.Multithreading;
 using MyFirstConsoleApplication.OOP;
 using MyFirstConsoleApplication.DataTransformationTechniques;
 using MyFirstConsoleApplication.MemoryLeak;
+using MyFirstConsoleApplication.SingletonDesignPattern;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -77,13 +78,13 @@ namespace MyFirstConsoleApplication
             bool IscallLinqPratice = false;
             bool IsFactoryMethodDesignPattern = false;
             bool IsSingletonNoThreadSafe = false;
-            bool IsSingletonThreadSafe = false;
+            bool IsSingletonThreadSafe = true;
             bool IsInterviewPracticeQuestionsCoding = false;
             bool IsDeadlock = false;
             bool IsOOP = false;
             bool IsMultithreading = false;
             bool IsDataTransformationTechniques = false;
-            bool IsMemoryLeak = true;
+            bool IsMemoryLeak = false;
             
 
             if (IsCallMyGenericClass)
@@ -208,9 +209,9 @@ namespace MyFirstConsoleApplication
 
                 Parallel.Invoke(
                 //Let us Assume PrintTeacherDetails method is Invoked by Thread-1
-                () => SingletonDesignPattern.SingletonThreadSafe.GetInstance(),
+                () => SingletonThreadSafe.GetInstance(),
                 //Let us Assume PrintStudentDetails method is Invoked by Thread-2
-                () => SingletonDesignPattern.SingletonThreadSafe.GetInstance()
+                () => SingletonThreadSafe.GetInstance()
                 );
                 Console.ReadLine();
             }

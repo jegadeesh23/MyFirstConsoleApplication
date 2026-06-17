@@ -1,8 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Reflection;
 
 namespace MyFirstConsoleApplication.SingletonDesignPattern
 {
@@ -21,6 +18,7 @@ namespace MyFirstConsoleApplication.SingletonDesignPattern
 
         public static SingletonThreadSafe GetInstance()
         {
+            Console.WriteLine("Calling GetInstance Function");
             //This is thread-safe
             //As long as one thread locks the resource, no other thread can access the resource
             //As long as one thread enters into the Critical Section, 
@@ -47,6 +45,30 @@ namespace MyFirstConsoleApplication.SingletonDesignPattern
             Console.WriteLine("Counter Value " + Counter.ToString());
         }
         //The following can be accesed from outside of the class by using the Singleton Instance
+        public void PrintDetails(string message)
+        {
+            Console.WriteLine(message);
+        }
+    }
+
+    public sealed class SingletonThreadSafeWithInBuildLazyLoading
+    {
+        private int Counter = 0;
+        private SingletonThreadSafeWithInBuildLazyLoading()
+        {
+            Counter++;
+            Console.WriteLine("Counter Value " + Counter.ToString());
+        }
+
+        private static Lazy<SingletonThreadSafeWithInBuildLazyLoading>
+            Instance = new Lazy<SingletonThreadSafeWithInBuildLazyLoading>(() => new SingletonThreadSafeWithInBuildLazyLoading());
+
+        public static SingletonThreadSafeWithInBuildLazyLoading GetInstance()
+        {
+            Console.WriteLine("Calling GetInstance Function");
+            return Instance.Value;
+        }
+
         public void PrintDetails(string message)
         {
             Console.WriteLine(message);

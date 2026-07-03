@@ -53,7 +53,7 @@ namespace MyFirstConsoleApplication.SingletonDesignPattern
 
     public sealed class SingletonThreadSafeWithInBuildLazyLoading
     {
-        private int Counter = 0;
+        private static int Counter = 0;
         private SingletonThreadSafeWithInBuildLazyLoading()
         {
             Counter++;

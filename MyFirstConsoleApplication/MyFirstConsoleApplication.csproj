@@ -49,6 +49,9 @@
     <Compile Include="Coding\CodingPracticeQuestions.cs" />
     <Compile Include="DataTransformationTechniques\Encoded.cs" />
     <Compile Include="Deadlock\Deadlock.cs" />
+    <Compile Include="DelegateAndEvents\Calculator.cs" />
+    <Compile Include="DelegateAndEvents\OrderService.cs" />
+    <Compile Include="DelegateAndEvents\UsingInBuildMethods.cs" />
     <Compile Include="FactoryMethodDesignPattern\Abstract\NotificationCreator.cs" />
     <Compile Include="FactoryMethodDesignPattern\Classes\EmailNotification.cs" />
     <Compile Include="FactoryMethodDesignPattern\Classes\PushNotification.cs" />

@@ -1,11 +1,12 @@
-﻿using MyFirstConsoleApplication.Deadlock;
+﻿using MyFirstConsoleApplication.DataTransformationTechniques;
+using MyFirstConsoleApplication.Deadlock;
+using MyFirstConsoleApplication.DelegateAndEvents;
 using MyFirstConsoleApplication.Generic;
 using MyFirstConsoleApplication.InterviewPracticeQuestions;
 using MyFirstConsoleApplication.Linq;
+using MyFirstConsoleApplication.MemoryLeak;
 using MyFirstConsoleApplication.Multithreading;
 using MyFirstConsoleApplication.OOP;
-using MyFirstConsoleApplication.DataTransformationTechniques;
-using MyFirstConsoleApplication.MemoryLeak;
 using MyFirstConsoleApplication.SingletonDesignPattern;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -14,12 +15,14 @@ using System.Collections;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using static MyFirstConsoleApplication.Program;
 
 namespace MyFirstConsoleApplication
 {
     internal class Program
     {
         readonly static string text;
+        public delegate int Calculate(int a, int b);
         static Program()
         {
             //Console.WriteLine("Test {0}", text);
@@ -78,14 +81,16 @@ namespace MyFirstConsoleApplication
             bool IscallLinqPratice = false;
             bool IsFactoryMethodDesignPattern = false;
             bool IsSingletonNoThreadSafe = false;
-            bool IsSingletonThreadSafe = true;
+            bool IsSingletonThreadSafe = false;
             bool IsInterviewPracticeQuestionsCoding = false;
             bool IsDeadlock = false;
             bool IsOOP = false;
             bool IsMultithreading = false;
             bool IsDataTransformationTechniques = false;
             bool IsMemoryLeak = false;
-            
+            bool IsCodingPracticeQuestions = false;
+            bool IsDelegateAndEvents = true;
+
 
             if (IsCallMyGenericClass)
             {
@@ -299,6 +304,78 @@ namespace MyFirstConsoleApplication
                 var obj = new InfiniteLoop();
                 obj.CpuLoad();
                 obj.MemoryLeak();
+            }
+
+            else if (IsCodingPracticeQuestions)
+            {
+                CodingPracticeQuestions.CheckPrimeNumber();
+                Console.WriteLine();
+
+                CodingPracticeQuestions.SortArray();
+                Console.WriteLine();
+
+                CodingPracticeQuestions.SwapTwoNumbers();
+                Console.WriteLine();
+
+                CodingPracticeQuestions.ReverseString();
+                Console.WriteLine();
+
+            }
+
+            else if(IsDelegateAndEvents)
+            {
+
+                #region Delegate can point to different methods
+                Calculator cal = new Calculator();
+
+                Calculate operation = cal.Add;
+                Console.WriteLine($"Add {operation.Invoke(10, 20)}");
+
+                operation = cal.Subtract;
+                Console.WriteLine($"Subtract {operation(10, 20)}");
+
+                operation = cal.Multiply;
+                Console.WriteLine($"Multiply {operation(10, 20)}");
+
+                operation = cal.Divide;
+                Console.WriteLine($"Divide {operation(10, 20)}");
+                #endregion
+
+                #region One delegate can call multiple methods.
+                var orderService = new OrderService();
+                var customerNotifier = new CustomerNotifier();
+                var driverNotifier = new DriverNotifier();
+                var analyticsLogger = new AnalyticsLogger();
+
+                // Subscribing — "please tell me when status changes"
+                orderService.StatusChanged += customerNotifier.Notify;
+                orderService.StatusChanged += driverNotifier.Notify;
+                orderService.StatusChanged += analyticsLogger.Log;
+                //orderService.StatusChanged = null;
+
+                // Now simulate the restaurant marking the order ready
+                orderService.MarkReadyForPickup(555);
+                #endregion
+
+                #region Using Inbuild methods
+                UsingInBuildMethods obj = new UsingInBuildMethods();
+
+                Action action = obj.CallActionMethodWithoutParams;
+                action();
+
+                Action<string> actionWithParams = obj.CallActionMethodWithParams;
+                actionWithParams("Jegadeesh");
+
+                Func<string, string> funcWithSingleParams = obj.CallFuncMethodWithSingleParams;
+                Console.WriteLine(funcWithSingleParams("Jegadeesh"));
+
+                Func<string, int, DateTime, string> funcWithMultiParams = obj.CallFuncMethodWithMultiParams;
+                Console.WriteLine(funcWithMultiParams("Jegadeesh", 26, DateTime.Now));
+
+                Predicate<string> predicate = obj.CallPredicate;
+                Console.WriteLine(predicate("Jegadeesh"));
+
+                #endregion
             }
         }
     }

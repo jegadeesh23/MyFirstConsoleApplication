@@ -10,7 +10,7 @@ namespace MyFirstConsoleApplication.DelegateAndEvents
     {
         //public delegate int Calculate(int a, int b);
 
-        public int Add(int x, int y) => x + y;
+        public static int Add(int x, int y) => x + y;
         public int Subtract(int x, int y) => x - y;
         public int Multiply(int x, int y) => x * y;
         public int Divide(int x, int y) => x / y;

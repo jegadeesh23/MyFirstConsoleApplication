@@ -8,6 +8,7 @@ using MyFirstConsoleApplication.MemoryLeak;
 using MyFirstConsoleApplication.Multithreading;
 using MyFirstConsoleApplication.OOP;
 using MyFirstConsoleApplication.SingletonDesignPattern;
+using MyFirstConsoleApplication.DSA.TwoSum;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -22,7 +23,7 @@ namespace MyFirstConsoleApplication
     internal class Program
     {
         readonly static string text;
-        public delegate int Calculate(int a, int b);
+        public  delegate int Calculate(int a, int b);
         static Program()
         {
             //Console.WriteLine("Test {0}", text);
@@ -42,7 +43,7 @@ namespace MyFirstConsoleApplication
             //int[] arr = { 2, 3 };
             int[] arr = new int[] { 2, 3 };
             //int[] arr = new int[10];
-            Hashtable hash = new Hashtable() { { 1, "1" }, { 2, "1" } };
+            Hashtable hashtbl = new Hashtable() { { 1, "1" }, { 2, "1" } };
 
             StringBuilder strBui = new StringBuilder();
             strBui.Append("1");
@@ -89,7 +90,10 @@ namespace MyFirstConsoleApplication
             bool IsDataTransformationTechniques = false;
             bool IsMemoryLeak = false;
             bool IsCodingPracticeQuestions = false;
-            bool IsDelegateAndEvents = true;
+            bool IsDelegateAndEvents = false;
+
+            // DSA
+            bool IsDSATwoPointers = true;
 
 
             if (IsCallMyGenericClass)
@@ -292,11 +296,26 @@ namespace MyFirstConsoleApplication
 
             else if (IsDataTransformationTechniques)
             {
-                // ** encoded technique - start 
+                #region encoded technique
 
                 Encoded.Invoke();
 
-                // ** encoded technique - end
+                Console.WriteLine();
+                #endregion encoded technique - end
+
+                #region hashing
+
+                string password = "Abcde@123_*";
+
+                Console.WriteLine("Using PBKDF2 algorithm");
+                var (hash, salt) = Hashing.HashPassword(password);
+                Console.WriteLine($"Hash {hash}");
+                Console.WriteLine($"Salt {salt}");
+
+                var isMatchPassword = Hashing.VerifyPassword(password, hash, salt);
+                Console.WriteLine($"isMatchPassword {isMatchPassword}");
+
+                #endregion
             }
 
             else if (IsMemoryLeak)
@@ -322,14 +341,14 @@ namespace MyFirstConsoleApplication
 
             }
 
-            else if(IsDelegateAndEvents)
+            else if (IsDelegateAndEvents)
             {
 
                 #region Delegate can point to different methods
                 Calculator cal = new Calculator();
 
-                Calculate operation = cal.Add;
-                Console.WriteLine($"Add {operation.Invoke(10, 20)}");
+                Calculate operation = Calculator.Add;
+                Console.WriteLine($"Add {operation.Invoke(10, 25)}");
 
                 operation = cal.Subtract;
                 Console.WriteLine($"Subtract {operation(10, 20)}");
@@ -377,6 +396,12 @@ namespace MyFirstConsoleApplication
 
                 #endregion
             }
+
+            else if (IsDSATwoPointers)
+            {
+                var twosum = new TwoSum();
+            }
+
         }
     }
 }

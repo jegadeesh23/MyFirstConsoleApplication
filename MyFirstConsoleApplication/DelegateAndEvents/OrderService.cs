@@ -20,9 +20,9 @@ public class OrderStatusEventArgs : EventArgs
 public class OrderService
 {
     // This is the "doorbell" — outsiders can subscribe, only THIS class can ring it
-    //public event EventHandler<OrderStatusEventArgs> StatusChanged;
+    public event EventHandler<OrderStatusEventArgs> StatusChanged;
     //public EventHandler<OrderStatusEventArgs> StatusChanged;
-    public event delegateFun StatusChanged;
+    //public event delegateFun StatusChanged;
 
     public void MarkReadyForPickup(int orderId)
     {

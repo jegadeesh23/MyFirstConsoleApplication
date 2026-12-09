@@ -18,6 +18,11 @@ namespace MyFirstConsoleApplication.OOP
         {
             Console.WriteLine("Method 1 From Class 1");
         }
+
+        private void Method1FromClass2()
+        {
+            Console.WriteLine("Method 2 From Class 1");
+        }
     }
 
     public class class2 : class1

@@ -8,7 +8,7 @@ using MyFirstConsoleApplication.MemoryLeak;
 using MyFirstConsoleApplication.Multithreading;
 using MyFirstConsoleApplication.OOP;
 using MyFirstConsoleApplication.SingletonDesignPattern;
-using MyFirstConsoleApplication.DSA.TwoSum;
+using MyFirstConsoleApplication.DSA;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -399,7 +399,9 @@ namespace MyFirstConsoleApplication
 
             else if (IsDSATwoPointers)
             {
-                var twosum = new TwoSum();
+                //var twosum = new TwoSum();
+                //var validPalindrome = new ValidPalindrome();
+                var removeDuplicatedSortedArray = new RemoveDuplicatedSortedArray();
             }
 
         }

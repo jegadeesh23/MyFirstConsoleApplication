@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace MyFirstConsoleApplication.DSA.TwoSum
+namespace MyFirstConsoleApplication.DSA
 {
     public class TwoSum
     {
@@ -16,7 +16,7 @@ namespace MyFirstConsoleApplication.DSA.TwoSum
             // call the function and get target value index
 
 
-            var BruteForceRes = BruteForce();
+            var BruteForceRes = UsingBruteForce();
             Console.WriteLine(string.Join(" ", BruteForceRes));
 
             var UsingDictRes = UsingDict();
@@ -25,7 +25,7 @@ namespace MyFirstConsoleApplication.DSA.TwoSum
             var UsingPatter = UsingPattern();
             Console.WriteLine(string.Join(" ", UsingPatter));
         }
-        public int[] BruteForce()
+        public int[] UsingBruteForce()
         {
             for (int i = 0; i < arr.Length; i++)
             {

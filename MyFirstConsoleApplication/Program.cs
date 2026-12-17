@@ -401,7 +401,8 @@ namespace MyFirstConsoleApplication
             {
                 //var twosum = new TwoSum();
                 //var validPalindrome = new ValidPalindrome();
-                var removeDuplicatedSortedArray = new RemoveDuplicatedSortedArray();
+                //var removeDuplicatedSortedArray = new RemoveDuplicatedSortedArray();
+                var moveZeros = new MoveZeros();
             }
 
         }

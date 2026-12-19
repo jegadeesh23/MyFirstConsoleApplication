@@ -62,12 +62,24 @@ namespace MyFirstConsoleApplication.DSA
 
             while (l < r)
             {
-                if (text[l] != text[r])
+
+                if (!char.IsLetterOrDigit(text[l]))
                 {
-                    Console.WriteLine("It is Not Palindrome");
-                    return;
+                    l++;
+                    continue;
+                }
+                else if (!char.IsLetterOrDigit(text[r]))
+                {
+                    r--;
+                    continue;
                 }
 
+                bool isTrue = text.AsSpan(l, 1).Equals(text.AsSpan(r, 1), StringComparison.OrdinalIgnoreCase);
+
+                if (!isTrue)
+                {
+                    Console.WriteLine("It is not Palindrome");
+                }
                 l++;
                 r--;
             }

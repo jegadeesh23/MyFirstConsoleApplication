@@ -59,8 +59,9 @@ class RemoveDuplicatedSortedArray
             }
             else
             {
-                arr[l + 1] = arr[r];
                 l++;
+                arr[l] = arr[r];
+                r++;
             }
         }
 
